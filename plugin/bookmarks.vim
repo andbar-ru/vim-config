@@ -13,8 +13,7 @@ function! s:OpenBookmark(cmd) abort
 endfunction
 
 function! s:SetupBookmarkBuffer() abort
-  " Unloading keeps the last-position mark available for viminfo.
-  setlocal nobuflisted bufhidden=unload
+  setlocal nobuflisted bufhidden=wipe
   nnoremap <buffer> <silent> <cr> :call <sid>OpenBookmark('edit')<cr>
   nnoremap <buffer> <silent> <s-cr> :call <sid>OpenBookmark('split')<cr>
   nnoremap <buffer> <silent> <leader>a :put =fnamemodify(expand('#:p'), ':~')<cr>
@@ -23,6 +22,8 @@ endfunction
 augroup bookmarks
   autocmd!
   execute 'autocmd BufRead,BufNewFile' s:bookmarks_file 'call <sid>SetupBookmarkBuffer()'
+  " Write the last-position mark before Vim wipes the buffer.
+  execute 'autocmd BufWinLeave' s:bookmarks_file 'silent wviminfo'
 augroup end
 
 command! BookmarksOpen call s:OpenBookmarkFile()
