@@ -4,6 +4,7 @@ command! ConvertUnicodeEscapeSequences :%s/\v\\u[0-9a-f]{4}/\=eval('"'.submatch(
 command! FormatJson :execute "%!jq" | normal zR
 command! FormatJsonSort :execute "%!jq -S" | normal zR
 command! MinifyJson :execute "%!jq -c"
+command! JsonLint :execute "!jsonlint --strict --verbose %"
 command! FormatXml :%!xmllint -format -
 command! FormatSQL :execute "%!pg_format --function-case=2 --keyword-case=2 --type-case=2 --no-extra-line"
 command! GetSyntaxGroupUnderCursor :echo "hi<" . synIDattr(synID(line("."),col("."),1),"name") . '> trans<' . synIDattr(synID(line("."),col("."),0),"name") . "> lo<" . synIDattr(synIDtrans(synID(line("."),col("."),1)),"name") . ">"

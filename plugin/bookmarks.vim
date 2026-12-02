@@ -24,5 +24,4 @@ augroup bookmarks
   execute 'autocmd BufRead,BufNewFile' s:bookmarks_file 'call <sid>SetupBookmarkBuffer()'
 augroup end
 
-" bo stands for 'bookmarks: open'
-nnoremap <silent> <leader>bo :call <sid>OpenBookmarkFile()<cr>
+command! BookmarksOpen call s:OpenBookmarkFile()

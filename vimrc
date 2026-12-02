@@ -37,6 +37,8 @@ Plug 'vifm/vifm.vim'
 call plug#end()
 
 runtime defaults.vim
+runtime ftplugin/man.vim
+
 " Cancel BufReadPost autocmd in defaults.vim. My BufReadPost autocmd is in ./autocmds.vim.
 if &diff
   autocmd! vimStartup BufReadPost

@@ -486,6 +486,8 @@ if isdirectory($PLUGDIR . '/tagbar')
   nmap <F7> :TagbarToggle<cr>
 endif
 
+nnoremap <silent> <F9> :BookmarksOpen<cr>
+
 "=================================================
 " FileType specific
 "=================================================
